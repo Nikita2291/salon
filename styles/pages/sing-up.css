@@ -1,0 +1,192 @@
+/* =========================================
+   1. ПЕРЕМЕННЫЕ
+   ========================================= */
+:root {
+  --bg-color: #f07df0;
+  --card-bg: #ffffff;
+  --primary-purple: #b81fb8;
+  --input-bg: #d9d9d9;
+  --text-color: #4a4a4a;
+  --text-light: #ffffff;
+  --title-color: #e6a6e6;
+
+  --font-main: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --radius-card: 40px;
+  --radius-field: 30px;
+}
+
+/* =========================================
+   2. RESET
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================
+   3. КОНТЕЙНЕР
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================
+   4. КАРТОЧКА
+   ========================================= */
+.signup-card {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 380px;
+  padding: 50px 40px;
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.signup-card__title {
+  text-align: center;
+  color: var(--title-color);
+  font-weight: 400;
+  font-size: 2.4rem;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   5. ФОРМА
+   ========================================= */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group__label {
+  font-size: 1.05rem;
+  color: var(--text-color);
+  padding-left: 12px;
+}
+
+.form-group__input {
+  width: 100%;
+  height: 52px;
+  background-color: var(--input-bg);
+  border: none;
+  border-radius: var(--radius-field);
+  padding: 0 20px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-color);
+  outline: none;
+  transition: box-shadow 0.25s ease;
+}
+
+.form-group__input:focus {
+  box-shadow: 0 0 0 2px var(--primary-purple);
+}
+
+/* =========================================
+   6. КНОПКИ
+   ========================================= */
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 55px;
+  border-radius: var(--radius-field);
+  font-size: 1.05rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.1s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: var(--primary-purple);
+  color: var(--text-light);
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+.btn--secondary {
+  background-color: var(--input-bg);
+  color: var(--primary-purple);
+}
+
+/* =========================================
+   7. АДАПТИВНОСТЬ
+   ========================================= */
+@media (max-width: 768px) {
+  .signup-card {
+    padding: 40px 30px;
+  }
+
+  .signup-card__title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+
+  .signup-card {
+    padding: 30px 20px;
+    border-radius: 25px;
+  }
+
+  .signup-card__title {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+
+  .signup-form {
+    gap: 20px;
+  }
+
+  .form-group__input {
+    height: 48px;
+  }
+
+  .btn {
+    height: 50px;
+  }
+}

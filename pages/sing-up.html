@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beauty Study — Регистрация</title>
+    <link rel="stylesheet" href="../styles/library/reset.css" />
+    <link rel="stylesheet" href="../styles/pages/sing-up.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="signup-card">
+        <h1 class="signup-card__title">Beauty Study</h1>
+
+        <form class="signup-form" action="#" method="post" novalidate>
+          <div class="form-group">
+            <label class="form-group__label" for="phone">Телефон</label>
+            <input
+              class="form-group__input"
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder=""
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-group__label" for="password">Пароль</label>
+            <input
+              class="form-group__input"
+              type="password"
+              id="password"
+              name="password"
+              placeholder=""
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn--primary">
+            Зарегистрироваться
+          </button>
+
+          <a href="#" class="btn btn--secondary">Войти</a>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

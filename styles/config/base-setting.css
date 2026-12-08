@@ -1,0 +1,169 @@
+/* =========================================
+   1. ПЕРЕМЕННЫЕ (ЦВЕТА И ШРИФТЫ)
+   ========================================= */
+:root {
+  /* Основные цвета из макета */
+  --bg-color: #f07df0; /* Розовый фон */
+  --card-bg: #ffffff; /* Белый фон карточки */
+  --primary-purple: #b81fb8; /* Яркий фиолетовый (кнопка Войти) */
+  --input-bg: #d9d9d9; /* Серый для полей ввода */
+  --text-color: #4a4a4a; /* Темно-серый текст */
+  --text-light: #ffffff; /* Белый текст */
+  --accent-pink: #e6a6e6; /* Светло-розовый для заголовка */
+
+  /* Шрифты */
+  --font-main: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Скругления */
+  --radius-card: 40px;
+  --radius-input: 30px;
+  --radius-btn: 30px;
+}
+
+/* =========================================
+   2. СБРОС СТИЛЕЙ (RESET)
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.5;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================
+   3. КОНТЕЙНЕР
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================
+   4. СТИЛИ КОМПОНЕНТОВ (Карточка и Форма)
+   ========================================= */
+
+/* Карточка */
+.login-card {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 400px; /* Ширина как на макете */
+  padding: 50px 40px;
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Заголовок */
+.login-card h1 {
+  text-align: center;
+  color: var(--accent-pink);
+  font-weight: 400;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+/* Группы полей */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  font-size: 1.1rem;
+  padding-left: 10px;
+}
+
+/* Поля ввода */
+.form-control {
+  width: 100%;
+  height: 55px;
+  background-color: var(--input-bg);
+  border: none;
+  border-radius: var(--radius-input);
+  padding: 0 20px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 2px var(--primary-purple);
+}
+
+/* Кнопки */
+.btn {
+  width: 100%;
+  height: 60px;
+  border-radius: var(--radius-btn);
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Кнопка "Войти" */
+.btn-primary {
+  background-color: var(--primary-purple);
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* Кнопка "Зарегистрироваться" */
+.btn-secondary {
+  background-color: var(--input-bg);
+  color: var(--primary-purple);
+  margin-top: 15px;
+}
+
+/* =========================================
+   5. АДАПТИВНОСТЬ (BREAKPOINTS)
+   ========================================= */
+
+/* Планшеты и небольшие экраны */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 40px 30px;
+  }
+
+  .login-card h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Мобильные телефоны */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+    max-width: 100%;
+    border-radius: 20px; /* Чуть меньше скругление для мобилок */
+  }
+
+  .form-control {
+    height: 50px;
+  }
+
+  .btn {
+    height: 50px;
+  }
+}
